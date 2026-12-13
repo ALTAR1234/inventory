@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inventory: UI sketches</title>
+<style>
+:root{
+  --accent:#4F7358; --accent-ink:#fff; --accent-soft:#EAF1EB; --accent-line:#C9DACC;
+  --ink:#0E0E0F; --ink2:#3A3A3E; --muted:#6B6B72; --line:#E4E4E7; --bg:#FFFFFF; --panel:#F6F6F7;
+  --r:14px;
+}
+body[data-accent=gold]{--accent:#A67C2E; --accent-soft:#F7F0E2; --accent-line:#E8D7B3}
+body[data-accent=cobalt]{--accent:#2449C9; --accent-soft:#E9EEFC; --accent-line:#C6D2F6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:18px;color:var(--ink);background:#D9D9DC;line-height:1.45}
+.page-head{position:sticky;top:0;z-index:10;background:#0E0E0F;color:#fff;padding:18px 40px;display:flex;align-items:center;gap:28px}
+.page-head h1{font-size:22px;margin:0;font-weight:600;letter-spacing:-.01em}
+.page-head p{margin:0;color:#B9B9C0;font-size:16px}
+.swatches{margin-left:auto;display:flex;gap:10px}
+.swatches button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:2px solid #3A3A3E;font-size:16px;color:#fff}
+.swatches button.on{border-color:#fff;background:#1E1E21}
+.swatches i{width:22px;height:22px;border-radius:50%;display:block}
+.screen-label{max-width:1280px;margin:46px auto 14px;display:flex;align-items:baseline;gap:14px;padding:0 4px}
+.screen-label b{font-size:15px;background:#0E0E0F;color:#fff;border-radius:6px;padding:3px 10px;font-weight:600}
+.screen-label span{font-size:22px;font-weight:600}
+.screen-label em{font-style:normal;color:#4a4a50;font-size:16px;margin-left:auto}
+.win{max-width:1280px;height:800px;margin:0 auto;background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.titlebar{height:40px;flex:none;display:flex;align-items:center;padding:0 0 0 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.titlebar .ctl{margin-left:auto;display:flex}
+.titlebar .ctl span{width:46px;height:40px;display:grid;place-items:center;color:#555}
+.body{flex:1;display:flex;min-height:0}
+/* sidebar */
+.side{width:248px;flex:none;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;padding:4px 12px 22px;letter-spacing:-.01em}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.brand .mark svg{color:#fff}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;font-size:18px;color:var(--ink2);font-weight:500}
+.nav.on{background:var(--ink);color:#fff}
+.nav .n{margin-left:auto;font-size:15px;color:var(--muted)}
+.nav.on .n{color:#BDBDC4}
+.nav .dot{margin-left:auto;background:var(--accent);color:#fff;font-size:14px;font-weight:600;border-radius:999px;padding:1px 9px}
+.side .grow{flex:1}
+.who{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;font-size:16px}
+.who img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.who small{display:block;color:var(--muted);font-size:14px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:16px;padding:20px 32px;border-bottom:1px solid var(--line)}
+.search{flex:1;display:flex;align-items:center;gap:12px;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 18px;color:var(--muted);font-size:18px;background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 22px;border-radius:14px;font-size:18px;font-weight:600;border:1.5px solid var(--ink);background:#fff;color:var(--ink);white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{border-color:var(--line)}
+.btn.big{height:62px;padding:0 30px;font-size:19px}
+.content{flex:1;overflow:hidden;padding:28px 32px}
+h2{font-size:30px;margin:0 0 4px;letter-spacing:-.02em;font-weight:700}
+h3{font-size:21px;margin:0 0 14px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px;font-size:18px}
+svg.i{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;border-radius:999px;padding:3px 11px;background:var(--panel);color:var(--ink2)}
+.tag.low{background:#FDECEC;color:#B42318}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+.sw{width:18px;height:18px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+
+/* 1 setup */
+.setup{flex:1;display:flex;flex-direction:column;padding:34px 64px 30px}
+.steps{display:flex;gap:10px;margin-bottom:34px}
+.step{flex:1;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);font-size:17px;font-weight:600;color:var(--muted)}
+.step .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-size:15px}
+.step.done{color:var(--ink)}
+.step.done .num{background:var(--ink);border-color:var(--ink);color:#fff}
+.step.now{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.step.now .num{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.chip{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px;border:1.5px solid var(--line);border-radius:16px;height:84px}
+.chip img{width:62px;height:62px;border-radius:10px;object-fit:cover}
+.chip .nm{font-size:18px;font-weight:600;line-height:1.2}
+.chip .ct{margin-left:auto;display:flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.step-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:22px;line-height:1;background:#fff}
+.step-btn.add{background:var(--ink);color:#fff}
+.chip .val{min-width:22px;text-align:center;font-size:20px;font-weight:700}
+.setup .foot{margin-top:auto;display:flex;align-items:center;gap:14px}
+.addown{display:flex;gap:12px;margin-top:18px}
+.field{height:58px;border:1.5px solid var(--line);border-radius:14px;padding:0 18px;display:flex;align-items:center;color:var(--muted);font-size:18px;flex:1;background:#fff}
+.field.filled{color:var(--ink)}
+
+/* 2 home */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.cat img{width:100%;height:136px;object-fit:cover;display:block}
+.cat .cb{padding:14px 16px 16px}
+.cat .cn{font-size:19px;font-weight:650}
+.cat .cc{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cat .cs{font-size:15px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:26px}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.li .t{font-weight:600}
+.li .s{font-size:15px;color:var(--muted)}
+.li .r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.q{display:flex;align-items:center;gap:8px}
+.qb{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:24px;background:#fff;font-weight:500}
+.qv{min-width:34px;text-align:center;font-size:21px;font-weight:700}
+
+/* 3 grid */
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.fchip{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:17px;font-weight:550;background:#fff}
+.fchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count-banner{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:16px;background:var(--accent-soft);margin-bottom:20px}
+.count-banner .big{font-size:40px;font-weight:750;color:var(--accent);letter-spacing:-.02em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.it{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;position:relative;background:#fff}
+.it img{width:100%;height:170px;object-fit:cover;display:block;background:var(--panel)}
+.it .ib{padding:10px 14px 12px}
+.it .t{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .s{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.it .lk{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.it .lk.yes{color:var(--accent)}
+.it .lk.no{color:#B42318}
+.crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:17px;margin-bottom:6px}
+.crumb b{color:var(--ink)}
+
+/* 4 detail */
+.detail{display:grid;grid-template-columns:470px 1fr;gap:36px}
+.detail .ph{border-radius:18px;overflow:hidden;height:470px;background:var(--panel)}
+.detail .ph img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs img{width:76px;height:76px;border-radius:10px;object-fit:cover;border:2px solid transparent}
+.thumbs img.on{border-color:var(--ink)}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin:18px 0}
+.prop{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px}
+.prop span:first-child{color:var(--muted)}
+.prop span:last-child{font-weight:600;display:flex;align-items:center;gap:8px}
+.likes{display:flex;gap:12px}
+.likebtn{flex:1;height:60px;border-radius:14px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:600}
+.likebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.notes{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px;color:var(--ink2);min-height:84px}
+.notes small{display:block;font-size:14px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+
+/* 5 add */
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.way{border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;font-weight:650;font-size:18px}
+.way .ic{width:52px;height:52px;border-radius:14px;background:var(--panel);display:grid;place-items:center}
+.way.on{border-color:var(--accent);background:var(--accent-soft)}
+.way.on .ic{background:var(--accent);color:#fff}
+.way small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.linkrow{display:flex;gap:12px;margin-bottom:18px}
+.form{display:grid;grid-template-columns:300px 1fr;gap:28px}
+.form .ph{height:300px;border-radius:16px;overflow:hidden;background:var(--panel);position:relative}
+.form .ph img{width:100%;height:100%;object-fit:cover}
+.form .ph .src{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.95);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 14px}
+.fl label{display:block;font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.fl .field{height:52px;font-size:17px}
+.fl.w2{grid-column:span 2}
+.ai{display:flex;align-items:center;gap:14px;border:1.5px dashed var(--accent-line);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:16px;color:var(--ink2)}
+.ai b{color:var(--ink)}
+
+/* 6 pantry */
+.pantry{display:grid;grid-template-columns:1fr 380px;gap:24px;height:100%}
+.ptabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.prow{display:flex;align-items:center;gap:16px;padding:10px 6px;border-top:1px solid var(--line)}
+.prow img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.prow .t{font-weight:650;font-size:18px}
+.prow .s{font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.prow .r{margin-left:auto;display:flex;align-items:center;gap:16px}
+.prow.low{background:linear-gradient(90deg,#FFF6F5,transparent 70%)}
+.exp{font-size:15px;font-weight:600;color:#B54708}
+.shop{background:var(--panel);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.shop .si{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:18px}
+.box{width:30px;height:30px;border-radius:8px;border:2px solid var(--ink);flex:none;display:grid;place-items:center}
+.box.on{background:var(--ink);color:#fff}
+.shop .si.done span{text-decoration:line-through;color:var(--muted)}
+
+/* 7 family */
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.opt{border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.opt.rec{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.member{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.member img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.member .s{font-size:15px;color:var(--muted)}
+.act{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:16px;border-top:1px solid var(--line)}
+.act img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.act time{color:var(--muted);font-size:14px;display:block}
+.status{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--accent);font-size:17px}
+.pathbox{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:12px 14px;font-size:16px;margin:12px 0}
+.note-box{max-width:1280px;margin:40px auto 80px;background:#fff;border-radius:12px;padding:28px 34px;font-size:17px}
+.note-box h3{font-size:22px}
+.note-box li{margin:6px 0}
+</style>
+</head>
+<body data-accent="sage">
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M5 10h14l-1.5 10h-11z"/><path d="M8.5 10 12 4l3.5 6"/><path d="M10 14v3M14 14v3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4.2 1.6 4.6 4.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.9 20H7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 13V4h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1zM17 13l-4 8a2.5 2.5 0 0 1-2.5-2.5V15H4.9a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.1 4H17"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></symbol>
+ </defs>
+</svg>
+
+<div class="page-head">
+  <div>
+    <h1>Inventory: screen sketches</h1>
+    <p>Seven main screens. Pick an accent colour on the right; every screen updates.</p>
+  </div>
+  <div class="swatches">
+    <button data-a="sage" class="on"><i style="background:#4F7358"></i>Sage green</button>
+    <button data-a="gold"><i style="background:#A67C2E"></i>Warm gold</button>
+    <button data-a="cobalt"><i style="background:#2449C9"></i>Cobalt</button>
+  </div>
+</div>
+
+<!-- shared sidebar template filled by JS -->
+<template id="side">
+  <aside class="side">
+    <div class="brand"><span class="mark"><svg class="i" style="width:20px;height:20px"><use href="#i-box"/></svg></span>Inventory</div>
+    <div class="nav" data-k="home"><svg class="i"><use href="#i-home"/></svg>Home</div>
+    <div class="nav" data-k="items"><svg class="i"><use href="#i-grid"/></svg>All items<span class="n">201</span></div>
+    <div class="nav" data-k="pantry"><svg class="i"><use href="#i-basket"/></svg>Pantry<span class="dot">5 low</span></div>
+    <div class="nav" data-k="shop"><svg class="i"><use href="#i-list"/></svg>Shopping list<span class="n">7</span></div>
+    <div class="nav" data-k="family"><svg class="i"><use href="#i-users"/></svg>Family</div>
+    <div class="nav" data-k="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</div>
+    <div class="grow"></div>
+    <div class="who"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop" alt=""><div><b>Pardha</b><small>Synced 2 min ago</small></div></div>
+  </aside>
+</template>
+<template id="tb"><div class="titlebar">Inventory<div class="ctl"><span>&#8212;</span><span>&#9633;</span><span>&#10005;</span></div></div></template>
+<template id="top">
+  <div class="top">
+    <div class="search"><svg class="i"><use href="#i-search"/></svg>Search everything: "blue shirt", "milk", "garage"…</div>
+    <div class="btn primary"><svg class="i"><use href="#i-plus"/></svg>Add item</div>
+  </div>
+</template>
+
+<!-- 1 SETUP -->
+<div class="screen-label"><b>1</b><span>First-run setup</span><em>Step through each category; tap + to count what you own</em></div>
+<div class="win" data-chrome="tb">
+  <div class="setup">
+    <div class="steps">
+      <div class="step done"><span class="num">&#10003;</span>Clothes</div>
+      <div class="step now"><span class="num">2</span>Shoes</div>
+      <div class="step"><span class="num">3</span>House &amp; rooms</div>
+      <div class="step"><span class="num">4</span>Groceries</div>
+      <div class="step"><span class="num">5</span>Everyday items</div>
+    </div>
+    <h2>What shoes do you have?</h2>
+    <p class="sub">Tap + for each pair. You can add photos and details later.</p>
+    <div class="chips">
+      <div class="chip on"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=160&h=160&fit=crop"><span class="nm">Sneakers</span><span class="ct"><span class="step-btn">&minus;</span><span class="val">3</span><span class="step-btn add">+</span></span></div>
+      <div class="chip on"><img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=160&h=160&fit=crop"><span class="nm">Boots</span><span class="ct"><span class="step-btn">&minus;</span><span class="val">2</span><span class="step-btn add">+</span></span></div>
+      <div class="chip on"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=160&h=160&fit=crop"><span class="nm">Running shoes</span><span class="ct"><span class="step-btn">&minus;</span><span class="val">1</span><span class="step-btn add">+</span></span></div>
+      <div class="chip"><img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=160&h=160&fit=crop"><span class="nm">Dress shoes</span><span class="ct"><span class="step-btn add">+</span></span></div>
+      <div class="chip"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=160&h=160&fit=crop"><span class="nm">Sandals</span><span class="ct"><span class="step-btn add">+</span></span></div>
+      <div class="chip on"><img src="https://images.unsplash.com/photo-1631984564919-1f6b2313a71c?w=160&h=160&fit=crop"><span class="nm">Slippers</span><span class="ct"><span class="step-btn">&minus;</span><span class="val">1</span><span class="step-btn add">+</span></span></div>
+      <div class="chip"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=160&h=160&fit=crop"><span class="nm">Heels</span><span class="ct"><span class="step-btn add">+</span></span></div>
+      <div class="chip"><img src="https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=160&h=160&fit=crop"><span class="nm">Flip-flops</span><span class="ct"><span class="step-btn add">+</span></span></div>
+    </div>
+    <div class="addown"><div class="field">Something else? Type it, e.g. "Hiking boots"</div><div class="btn"><svg class="i"><use href="#i-plus"/></svg>Add</div></div>
+    <div class="foot">
+      <div class="btn ghost big"><svg class="i"><use href="#i-back"/></svg>Back</div>
+      <span style="color:var(--muted);font-size:17px;margin-left:8px">7 pairs so far &middot; 52 items in total</span>
+      <div style="margin-left:auto" class="btn ghost big">Skip shoes</div>
+      <div class="btn primary big">Next: House &amp; rooms<svg class="i"><use href="#i-next"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 HOME -->
+<div class="screen-label"><b>2</b><span>Home</span><em>Category totals, what's running low, what's new</em></div>
+<div class="win" data-chrome="tb" data-nav="home">
+  <div class="main">
+    <div data-top></div>
+    <div class="content">
+      <h2>Good evening, Pardha</h2>
+      <p class="sub">201 things at home &middot; 5 pantry items running low</p>
+      <div class="cats">
+        <div class="cat"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=280&fit=crop"><div class="cb"><div class="cn">Clothes</div><div class="cc">84</div><div class="cs">23 shirts &middot; 9 jeans</div></div></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=280&fit=crop"><div class="cb"><div class="cn">Shoes</div><div class="cc">12</div><div class="cs">pairs &middot; 2 disliked</div></div></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=280&fit=crop"><div class="cb"><div class="cn">House</div><div class="cc">46</div><div class="cs">across 6 rooms</div></div></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=280&fit=crop"><div class="cb"><div class="cn">Pantry</div><div class="cc">38</div><div class="cs"><span class="tag low">5 low</span></div></div></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=280&fit=crop"><div class="cb"><div class="cn">Everyday</div><div class="cc">21</div><div class="cs">bags, tech, keys</div></div></div>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <h3 style="display:flex;align-items:center;gap:10px"><svg class="i" style="color:#B42318"><use href="#i-alert"/></svg>Running low</h3>
+          <div class="li"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=120&h=120&fit=crop"><div><div class="t">Whole milk</div><div class="s">Fridge &middot; usually keep 2</div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">1</span><span class="qb">+</span></div></div></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=120&h=120&fit=crop"><div><div class="t">Eggs</div><div class="s">Fridge &middot; usually keep 12</div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">3</span><span class="qb">+</span></div></div></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=120&h=120&fit=crop"><div><div class="t">Coffee beans</div><div class="s">Pantry shelf &middot; 1 bag</div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">0</span><span class="qb">+</span></div></div></div>
+        </div>
+        <div class="card">
+          <h3>Recently added</h3>
+          <div class="li"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=120&h=120&fit=crop"><div><div class="t">Black leather jacket</div><div class="s">Clothes &middot; Jackets &middot; Hall closet</div></div><div class="r"><span class="tag">Today</span></div></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=120&h=120&fit=crop"><div><div class="t">Wireless headphones</div><div class="s">Everyday &middot; Desk drawer</div></div><div class="r"><span class="tag">Yesterday</span></div></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=120&h=120&fit=crop"><div><div class="t">Red running sneakers</div><div class="s">Shoes &middot; Entry rack &middot; added by Mom</div></div><div class="r"><span class="tag">Dec 10</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 GRID -->
+<div class="screen-label"><b>3</b><span>Item grid with counts and filters</span><em>"How many shirts do I have?" answered at the top</em></div>
+<div class="win" data-chrome="tb" data-nav="items">
+  <div class="main">
+    <div data-top></div>
+    <div class="content">
+      <div class="crumb">Clothes <svg class="i" style="width:18px;height:18px"><use href="#i-next"/></svg> <b>Shirts</b></div>
+      <div class="filters">
+        <span class="fchip on">Shirts</span><span class="fchip">T-shirts</span><span class="fchip">Jeans</span><span class="fchip">Jackets</span><span class="fchip">Hoodies</span>
+        <span style="width:1px;height:30px;background:var(--line);margin:0 6px"></span>
+        <span class="fchip"><span class="sw" style="background:#fff"></span><span class="sw" style="background:#1F3A68;margin-left:-14px"></span><span class="sw" style="background:#111;margin-left:-14px"></span>Any colour</span>
+        <span class="fchip"><svg class="i" style="width:20px;height:20px"><use href="#i-up"/></svg>Liked</span>
+        <span class="fchip"><svg class="i" style="width:20px;height:20px"><use href="#i-down"/></svg>Disliked</span>
+        <span class="fchip"><svg class="i" style="width:20px;height:20px"><use href="#i-pin"/></svg>Any place</span>
+        <span class="fchip" style="margin-left:auto"><svg class="i" style="width:20px;height:20px"><use href="#i-sort"/></svg>Newest</span>
+      </div>
+      <div class="count-banner">
+        <span class="big">23</span>
+        <div><b style="font-size:20px">shirts</b><div style="color:var(--ink2);font-size:16px">8 white &middot; 6 blue &middot; 5 black &middot; 4 other &nbsp;|&nbsp; 15 liked, 3 disliked &nbsp;|&nbsp; 19 in bedroom closet</div></div>
+      </div>
+      <div class="grid">
+        <div class="it"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=340&fit=crop"><span class="lk yes"><svg class="i" style="width:20px;height:20px"><use href="#i-up"/></svg></span><div class="ib"><div class="t">Dotted chambray</div><div class="s"><span class="sw" style="background:#4A6F8F"></span>Blue &middot; M &middot; Closet</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=340&fit=crop"><span class="lk yes"><svg class="i" style="width:20px;height:20px"><use href="#i-up"/></svg></span><div class="ib"><div class="t">Dress shirts</div><div class="s"><span class="sw" style="background:#6B1E3A"></span>Mixed &middot; ×4</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400&h=340&fit=crop"><div class="ib"><div class="t">White dress shirt</div><div class="s"><span class="sw" style="background:#F4F4F2"></span>White &middot; M</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=400&h=340&fit=crop"><span class="lk no"><svg class="i" style="width:20px;height:20px"><use href="#i-down"/></svg></span><div class="ib"><div class="t">Old white shirt</div><div class="s"><span class="sw" style="background:#F4F4F2"></span>White &middot; M &middot; Storage</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400&h=340&fit=crop"><span class="lk yes"><svg class="i" style="width:20px;height:20px"><use href="#i-up"/></svg></span><div class="ib"><div class="t">Light blue shirt</div><div class="s"><span class="sw" style="background:#8FB3D9"></span>Light blue &middot; M</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=340&fit=crop"><div class="ib"><div class="t">Crew-neck tee</div><div class="s"><span class="sw" style="background:#F4F4F2"></span>White &middot; ×4</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=340&fit=crop"><span class="lk yes"><svg class="i" style="width:20px;height:20px"><use href="#i-up"/></svg></span><div class="ib"><div class="t">Pocket tee</div><div class="s"><span class="sw" style="background:#2B2B2B"></span>Charcoal &middot; L</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=400&h=340&fit=crop"><div class="ib"><div class="t">Polo shirt</div><div class="s"><span class="sw" style="background:#1D2B4F"></span>Navy &middot; M</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?w=400&h=340&fit=crop"><div class="ib"><div class="t">Striped shirt</div><div class="s"><span class="sw" style="background:#5B7FB5"></span>Blue &middot; M</div></div></div>
+        <div class="it"><img src="https://images.unsplash.com/photo-1563630423918-b58f07336ac9?w=400&h=340&fit=crop"><span class="lk no"><svg class="i" style="width:20px;height:20px"><use href="#i-down"/></svg></span><div class="ib"><div class="t">Printed shirt</div><div class="s"><span class="sw" style="background:#C9B48A"></span>Beige &middot; S</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 DETAIL -->
+<div class="screen-label"><b>4</b><span>Item detail</span><em>Every field, plus like / dislike and notes</em></div>
+<div class="win" data-chrome="tb" data-nav="items">
+  <div class="main">
+    <div data-top></div>
+    <div class="content">
+      <div class="crumb"><svg class="i" style="width:18px;height:18px"><use href="#i-back"/></svg> Clothes &rsaquo; Jackets</div>
+      <div class="detail">
+        <div>
+          <div class="ph"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=940&h=940&fit=crop"></div>
+          <div class="thumbs"><img class="on" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=160&h=160&fit=crop"><img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=160&h=160&fit=crop"><span class="btn ghost" style="height:76px;width:76px;padding:0"><svg class="i"><use href="#i-cam"/></svg></span></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <div><h2 style="font-size:32px">Black leather jacket</h2><div style="color:var(--muted);font-size:18px">AllSaints &middot; Added Dec 13, 2026</div></div>
+            <div style="margin-left:auto;display:flex;gap:10px"><span class="btn ghost"><svg class="i"><use href="#i-pen"/></svg>Edit</span><span class="btn ghost" style="padding:0 16px"><svg class="i"><use href="#i-trash"/></svg></span></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px"><span class="tag acc">Clothes &rsaquo; Jackets</span><span class="tag">winter</span><span class="tag">going out</span></div>
+          <div class="props">
+            <div class="prop"><span>Quantity</span><span>1</span></div>
+            <div class="prop"><span>Size</span><span>M</span></div>
+            <div class="prop"><span>Colour</span><span><span class="sw" style="background:#111"></span>Black</span></div>
+            <div class="prop"><span>Brand</span><span>AllSaints</span></div>
+            <div class="prop"><span>Kept in</span><span><svg class="i" style="width:18px;height:18px"><use href="#i-pin"/></svg>Hall closet</span></div>
+            <div class="prop"><span>Price</span><span>$429.00</span></div>
+            <div class="prop" style="grid-column:span 2"><span>Link</span><span style="color:var(--accent)"><svg class="i" style="width:18px;height:18px"><use href="#i-link"/></svg>allsaints.com/men/leather-jackets/…</span></div>
+          </div>
+          <div style="font-weight:650;margin-bottom:10px">Do you like it?</div>
+          <div class="likes">
+            <div class="likebtn on"><svg class="i"><use href="#i-up"/></svg>I like it</div>
+            <div class="likebtn"><svg class="i"><use href="#i-down"/></svg>Not for me</div>
+          </div>
+          <div class="notes"><small>Notes</small>Fits well in the shoulders. Sleeves a little long, maybe get them taken in. Wear with the grey hoodie.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 ADD -->
+<div class="screen-label"><b>5</b><span>Add item</span><em>Photo, link or by hand. Shown here after pasting a link</em></div>
+<div class="win" data-chrome="tb" data-nav="items">
+  <div class="main">
+    <div data-top></div>
+    <div class="content">
+      <h2 style="margin-bottom:18px">Add an item</h2>
+      <div class="ways">
+        <div class="way"><span class="ic"><svg class="i"><use href="#i-cam"/></svg></span><div>Take a picture<small>Uses your webcam</small></div></div>
+        <div class="way"><span class="ic"><svg class="i"><use href="#i-upload"/></svg></span><div>Upload a photo<small>From this PC</small></div></div>
+        <div class="way on"><span class="ic"><svg class="i"><use href="#i-link"/></svg></span><div>Paste a link<small>From any store</small></div></div>
+        <div class="way"><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span><div>Type it in<small>Fill in by hand</small></div></div>
+      </div>
+      <div class="linkrow"><div class="field filled">https://www.nike.com/t/air-force-1-07-mens-shoes-jBrhbr/CW2288-111</div><div class="btn dark">Read link</div></div>
+      <div class="form">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&h=600&fit=crop"><span class="src">From nike.com</span></div>
+        <div>
+          <div class="fgrid">
+            <div class="fl w2"><label>Name</label><div class="field filled">Nike Air Force 1 '07</div></div>
+            <div class="fl"><label>Brand</label><div class="field filled">Nike</div></div>
+            <div class="fl"><label>Category</label><div class="field filled">Shoes &rsaquo; Sneakers</div></div>
+            <div class="fl"><label>Colour</label><div class="field filled"><span class="sw" style="background:#fff;margin-right:8px"></span>White</div></div>
+            <div class="fl"><label>Price</label><div class="field filled">$115.00</div></div>
+            <div class="fl"><label>Size</label><div class="field">e.g. 10</div></div>
+            <div class="fl"><label>Quantity</label><div class="field filled">1</div></div>
+            <div class="fl"><label>Kept in</label><div class="field filled">Entry rack</div></div>
+          </div>
+          <div class="ai"><svg class="i" style="color:var(--accent)"><use href="#i-spark"/></svg><div><b>Fill in the rest with AI</b> &middot; looks at the photo for type, colour and brand. Needs your own Anthropic key in Settings.</div><span class="btn ghost" style="margin-left:auto;height:46px">Identify</span></div>
+          <div style="display:flex;gap:12px;margin-top:16px;justify-content:flex-end"><span class="btn ghost big">Cancel</span><span class="btn primary big"><svg class="i"><use href="#i-check"/></svg>Save item</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 PANTRY -->
+<div class="screen-label"><b>6</b><span>Groceries &amp; pantry</span><em>Big + / − buttons, low-stock flags, expiry dates, shopping list</em></div>
+<div class="win" data-chrome="tb" data-nav="pantry">
+  <div class="main">
+    <div data-top></div>
+    <div class="content">
+      <div class="pantry">
+        <div>
+          <h2>Pantry</h2>
+          <p class="sub" style="margin-bottom:14px">38 items &middot; 5 running low &middot; 2 expire this week</p>
+          <div class="ptabs"><span class="fchip on">All</span><span class="fchip">Fridge</span><span class="fchip">Freezer</span><span class="fchip">Pantry shelf</span><span class="fchip">Cleaning</span><span class="fchip">Low only</span></div>
+          <div class="prow low"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=120&h=120&fit=crop"><div><div class="t">Whole milk</div><div class="s">Fridge <span class="tag low">Low</span><span class="exp">Expires Dec 15</span></div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">1</span><span class="qb">+</span></div></div></div>
+          <div class="prow low"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=120&h=120&fit=crop"><div><div class="t">Eggs</div><div class="s">Fridge <span class="tag low">Low</span></div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">3</span><span class="qb">+</span></div></div></div>
+          <div class="prow"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=120&h=120&fit=crop"><div><div class="t">Sourdough bread</div><div class="s">Counter <span class="exp">Expires Dec 16</span></div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">1</span><span class="qb">+</span></div></div></div>
+          <div class="prow"><img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=120&h=120&fit=crop"><div><div class="t">Avocados</div><div class="s">Counter</div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">4</span><span class="qb">+</span></div></div></div>
+          <div class="prow"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=120&h=120&fit=crop"><div><div class="t">Olive oil</div><div class="s">Pantry shelf &middot; 1 L bottles</div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">2</span><span class="qb">+</span></div></div></div>
+          <div class="prow low"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=120&h=120&fit=crop"><div><div class="t">Coffee beans</div><div class="s">Pantry shelf <span class="tag low">Out</span></div></div><div class="r"><div class="q"><span class="qb">&minus;</span><span class="qv">0</span><span class="qb">+</span></div></div></div>
+        </div>
+        <div class="shop">
+          <h3 style="display:flex;align-items:center;gap:10px"><svg class="i"><use href="#i-list"/></svg>Shopping list</h3>
+          <div style="font-size:15px;color:var(--muted);margin:-6px 0 8px">Made from low items. Tick as you shop; ticked items go back into the pantry.</div>
+          <div class="si"><span class="box"></span><span>Whole milk &times;2</span></div>
+          <div class="si"><span class="box"></span><span>Eggs (dozen)</span></div>
+          <div class="si done"><span class="box on"><svg class="i" style="width:18px;height:18px"><use href="#i-check"/></svg></span><span>Coffee beans</span></div>
+          <div class="si"><span class="box"></span><span>Dish soap</span></div>
+          <div class="si"><span class="box"></span><span>Paper towels</span></div>
+          <div class="si"><span class="box"></span><span>Bananas</span></div>
+          <div style="margin-top:auto;display:flex;gap:10px"><span class="btn ghost" style="flex:1"><svg class="i"><use href="#i-plus"/></svg>Add</span><span class="btn dark" style="flex:1"><svg class="i"><use href="#i-share"/></svg>Copy / print</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 FAMILY -->
+<div class="screen-label"><b>7</b><span>Family sharing</span><em>One shared household file in a cloud folder you already have</em></div>
+<div class="win" data-chrome="tb" data-nav="family">
+  <div class="main">
+    <div data-top></div>
+    <div class="content">
+      <h2>Family</h2>
+      <p class="sub">Everyone sees the same inventory. Changes show who made them.</p>
+      <div class="fam">
+        <div class="opt rec">
+          <div style="display:flex;align-items:center;gap:12px"><h3 style="margin:0">Shared household folder</h3><span class="tag acc">Recommended</span></div>
+          <div class="pathbox"><svg class="i"><use href="#i-folder"/></svg><span>OneDrive &rsaquo; Family &rsaquo; <b>Jasti Home.inventory</b></span><span class="btn ghost" style="margin-left:auto;height:42px;font-size:16px">Change</span></div>
+          <div class="status"><svg class="i"><use href="#i-sync"/></svg>Up to date &middot; synced 2 min ago</div>
+          <div style="margin-top:14px">
+            <div class="member"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"><div><b>Pardha</b> (you)<div class="s">This PC &middot; 214 changes</div></div></div>
+            <div class="member"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop"><div><b>Mom</b><div class="s">Kitchen laptop &middot; last seen today</div></div></div>
+            <div class="member"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"><div><b>Dad</b><div class="s">Office PC &middot; last seen Dec 11</div></div></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px"><span class="btn dark" style="flex:1"><svg class="i"><use href="#i-share"/></svg>Send installer to family</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div class="opt">
+            <h3>Recent changes</h3>
+            <div class="act"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"><div><b>Mom</b> used 1 Whole milk (now 1, low)<time>12 minutes ago</time></div></div>
+            <div class="act"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"><div><b>Mom</b> added Red running sneakers to Shoes<time>Dec 10</time></div></div>
+            <div class="act"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop"><div><b>Dad</b> moved Drill set to Garage<time>Dec 9</time></div></div>
+          </div>
+          <div class="opt">
+            <h3>Or send a copy</h3>
+            <p style="margin:0 0 14px;color:var(--ink2);font-size:17px">Save everything, photos included, as one <b>.inventory</b> file. Email it or put it on a USB stick; the other person opens it with Import.</p>
+            <div style="display:flex;gap:10px"><span class="btn ghost" style="flex:1"><svg class="i"><use href="#i-file"/></svg>Export file</span><span class="btn ghost" style="flex:1"><svg class="i"><use href="#i-upload"/></svg>Import file</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-box">
+  <h3>How family sharing would work</h3>
+  <ul>
+    <li><b>The app:</b> an ordinary Windows installer (<code>Inventory Setup.exe</code>) you can send to family. No account, no paid cloud.</li>
+    <li><b>The inventory:</b> pick a folder that's already synced between you (a shared OneDrive or Google Drive folder). The app keeps the household's data and photos there. Each copy writes its own change log with the person's name, and merges the others' changes when they arrive, so two people editing at once don't overwrite each other.</li>
+    <li><b>No shared folder?</b> Export / Import a single <code>.inventory</code> file (data + photos zipped) works offline.</li>
+  </ul>
+</div>
+
+<script>
+const side=document.getElementById('side').content, tb=document.getElementById('tb').content, top_=document.getElementById('top').content;
+document.querySelectorAll('.win').forEach(w=>{
+  const inner=[...w.children];
+  w.innerHTML='';
+  w.appendChild(tb.cloneNode(true));
+  const body=document.createElement('div');body.className='body';
+  if(w.dataset.nav){const s=side.cloneNode(true);s.querySelector(`[data-k="${w.dataset.nav}"]`).classList.add('on');body.appendChild(s)}
+  inner.forEach(c=>body.appendChild(c));
+  w.appendChild(body);
+  w.querySelectorAll('[data-top]').forEach(t=>t.replaceWith(top_.cloneNode(true)));
+});
+document.querySelectorAll('.swatches button').forEach(b=>b.onclick=()=>{
+  document.body.dataset.accent=b.dataset.a;
+  document.querySelectorAll('.swatches button').forEach(x=>x.classList.toggle('on',x===b));
+});
+const q=new URLSearchParams(location.search).get('accent'); if(q){const b=document.querySelector(`[data-a="${q}"]`); b&&b.click();}
+const only=new URLSearchParams(location.search).get('only'); if(only){document.querySelector('.page-head').style.display='none';document.querySelector('.note-box').style.display='none';document.querySelectorAll('.screen-label').forEach((l,i)=>{const w=l.nextElementSibling;if(String(i+1)!==only){l.style.display='none';w.style.display='none'}else{l.style.marginTop='16px'}});}
+</script>
+</body>
+</html>

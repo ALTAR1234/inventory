@@ -1,0 +1,48 @@
+{
+  "name": "inventory",
+  "productName": "Inventory",
+  "version": "1.0.0",
+  "description": "Inventory: everything at home, clothes, shoes, rooms, pantry and everyday things. Stored on this PC, shareable with family through a shared folder.",
+  "main": "main.cjs",
+  "author": "ALTAR1234",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "build": {
+    "appId": "com.aireason.inventory",
+    "productName": "Inventory",
+    "executableName": "Inventory",
+    "electronVersion": "45.2.1",
+    "files": [
+      "main.cjs",
+      "store.cjs",
+      "links.cjs",
+      "preload.cjs",
+      "ui/**",
+      "icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "fileAssociations": [
+      {
+        "ext": "inventory",
+        "name": "Inventory file",
+        "description": "Inventory export"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Inventory"
+    }
+  }
+}
