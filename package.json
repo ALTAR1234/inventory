@@ -43,6 +43,21 @@
       "oneClick": true,
       "perMachine": false,
       "shortcutName": "Inventory"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icon.png",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "Inventory uses the camera only when you press Take a picture, to photograph an item.",
+        "NSMicrophoneUsageDescription": "Inventory never records sound."
+      }
+    },
+    "dmg": {
+      "title": "Inventory"
     }
   }
 }
