@@ -1,0 +1,46 @@
+MAKE THE INVENTORY .DMG ON YOUR MACBOOK
+(about 2 minutes, nothing to install)
+
+This folder has:
+  - Inventory for Mac (Apple Silicon).zip   for Macs with an M1, M2, M3 or M4 chip
+  - Inventory for Mac (Intel).zip           for older Intel Macs
+  - Make Inventory DMG.command              the script that makes the .dmg files
+  - this file
+
+
+1. COPY THIS WHOLE FOLDER TO THE MACBOOK
+   Use a USB stick, OneDrive, or Google Drive. Put it somewhere easy, like Downloads.
+
+2. OPEN TERMINAL
+   Press Command + Space, type  Terminal  and press Return.
+
+3. RUN THE SCRIPT
+   In Terminal, type  bash  and then a space (don't press Return yet).
+   Drag "Make Inventory DMG.command" from Finder into the Terminal window.
+   Now press Return.
+
+   It prints "Making Inventory for Mac (...).dmg" for each zip, then "Finished".
+   A Finder window opens with the new .dmg files in this folder.
+
+4. INSTALL IT ON THIS MAC
+   Not sure which chip you have? Apple menu > About This Mac.
+     "Chip: Apple M..."   -> use the Apple Silicon .dmg
+     "Processor: Intel"   -> use the Intel .dmg
+   Double-click the .dmg, then drag Inventory onto the Applications folder.
+   Open Inventory from Applications or Launchpad.
+
+5. IF macOS SAYS IT CAN'T VERIFY THE APP
+   This happens because the app isn't signed by Apple (that needs a paid Apple account).
+   Open System Settings > Privacy & Security, scroll down, and click "Open Anyway".
+   You only do this once.
+
+   Still blocked? In Terminal, paste this and press Return, then open it again:
+     xattr -cr /Applications/Inventory.app
+
+
+GIVING IT TO FAMILY MACS
+   Send them the matching .dmg file. They do steps 4 and 5.
+
+SHARING ONE INVENTORY
+   In the app, open Family and choose the same OneDrive / Google Drive / iCloud Drive
+   folder on every computer, Mac or Windows.
