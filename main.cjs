@@ -1,7 +1,7 @@
 // Inventory desktop app. The UI is served from the app itself over inv://app/. The household's data is a
 // folder of change logs + photos (see store.cjs): by default %APPDATA%\Inventory\household, or a shared
 // OneDrive / Google Drive folder when the family shares one. Settings that belong to this PC only (your
-// name, which folder, the optional Anthropic key, encrypted with Windows' own protection) live in
+// name, which folder, the optional Anthropic key, encrypted with Windows' or the Mac keychain's own protection) live in
 // %APPDATA%\Inventory\settings.json.
 const { app, BrowserWindow, protocol, net, shell, ipcMain, dialog, safeStorage, session } = require('electron');
 const path = require('node:path');
@@ -21,6 +21,8 @@ if (!app.requestSingleInstanceLock()) app.quit();
 
 const UI = path.join(__dirname, 'ui');
 const BAR = { color: '#00000000', symbolColor: '#0E0E0F', height: 44 };
+const MAC = process.platform === 'darwin';
+const SETUP = MAC ? 'Inventory for Mac.zip' : 'Inventory Setup 1.0.0.exe';
 const web = (u) => /^https?:\/\//i.test(String(u || ''));
 
 // ---------- this PC's settings ----------
@@ -63,7 +65,7 @@ setInterval(() => {
 }, 3000);
 
 function installerPath() {
-  const p = path.join(app.getPath('downloads'), 'AIReason Installers', 'Inventory Setup 1.0.0.exe');
+  const p = path.join(app.getPath('downloads'), 'AIReason Installers', SETUP);
   return fs.existsSync(p) ? p : '';
 }
 
@@ -73,10 +75,12 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 940, minWidth: 1040, minHeight: 700, show: false,
     title: 'Inventory', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#ffffff',
-    titleBarStyle: 'hidden', titleBarOverlay: BAR,
+    // Mac keeps its own red/yellow/green buttons at the top left; Windows draws its buttons over the top bar.
+    ...(MAC ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 20, y: 20 } } : { titleBarStyle: 'hidden', titleBarOverlay: BAR }),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true },
   });
   win.once('ready-to-show', () => win.show());
+  win.webContents.on('did-finish-load', () => { if (pendingFile) { win.webContents.send('open-file', pendingFile); pendingFile = null; } });
   win.webContents.setWindowOpenHandler(({ url }) => { if (web(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (url.startsWith('inv://app/')) return; e.preventDefault(); if (web(url)) shell.openExternal(url); });
   win.loadURL('inv://app/index.html');
@@ -160,7 +164,7 @@ handle('settings:set', (patch) => {
 handle('ai:setKey', (key) => {
   key = String(key || '').trim();
   if (!/^sk-ant-[A-Za-z0-9_-]{20,}$/.test(key)) throw new Error("That doesn't look like an Anthropic API key (it starts with sk-ant-).");
-  if (!safeStorage.isEncryptionAvailable()) throw new Error("Windows can't protect the key on this PC, so it wasn't saved.");
+  if (!safeStorage.isEncryptionAvailable()) throw new Error("This computer can't protect the key, so it wasn't saved.");
   settings.key = safeStorage.encryptString(key).toString('base64'); saveSettings();
   return publicSettings();
 });
@@ -198,7 +202,7 @@ handle('file:import', () => importFile());
 // Sharing: move the household data into a folder everyone syncs (OneDrive, Google Drive…).
 function looksLikeInventory(dir) { try { return fs.readdirSync(dir).some((f) => f.endsWith('.jsonl')); } catch { return false; } }
 handle('share:choose', async (mode) => {
-  // INVENTORY_TEST_FOLDER lets automated tests skip the Windows folder picker.
+  // INVENTORY_TEST_FOLDER lets automated tests skip the folder picker.
   const r = process.env.INVENTORY_TEST_FOLDER ? { filePaths: [process.env.INVENTORY_TEST_FOLDER] } : await dialog.showOpenDialog(win, {
     title: mode === 'join' ? "Choose your family's shared Inventory folder" : 'Choose a folder that your family shares (OneDrive, Google Drive…)',
     properties: ['openDirectory', 'createDirectory'], defaultPath: process.env.OneDrive || app.getPath('home'),
@@ -222,6 +226,13 @@ handle('share:stop', () => {
   settings.dataDir = local; settings.shared = false; saveSettings();
   openStore();
   return { settings: publicSettings(), state: store.state() };
+});
+
+// A .inventory file opened from Finder (Mac) or Explorer (Windows) is offered for import once the page is ready.
+let pendingFile = process.argv.find((a) => a.toLowerCase().endsWith('.inventory')) || null;
+app.on('open-file', (e, f) => {
+  e.preventDefault();
+  if (win && !win.webContents.isLoading()) win.webContents.send('open-file', f); else pendingFile = f;
 });
 
 app.on('second-instance', (e, argv) => {
@@ -253,8 +264,5 @@ app.whenReady().then(() => {
     return new Response(r.body, { status: r.status, headers: h });
   });
   createWindow();
-  // Opened by double-clicking a .inventory file: offer to bring it in once the page is ready.
-  const f = process.argv.find((a) => a.toLowerCase().endsWith('.inventory'));
-  if (f) win.webContents.once('did-finish-load', () => win.webContents.send('open-file', f));
 });
 app.on('window-all-closed', () => app.quit());

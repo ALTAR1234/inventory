@@ -3,6 +3,7 @@ const { ipcRenderer, contextBridge } = require('electron');
 const call = (name) => (...a) => ipcRenderer.invoke(name, ...a);
 
 contextBridge.exposeInMainWorld('desk', {
+  os: process.platform,
   boot: call('boot'),
   apply: call('apply'),
   setSettings: call('settings:set'),

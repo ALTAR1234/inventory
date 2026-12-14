@@ -87,6 +87,7 @@ function confirmBox(title, body, yes, danger) {
 // ---------- shell ----------
 function render() {
   document.documentElement.dataset.size = ST.settings.textSize || 'large';
+  document.documentElement.dataset.os = desk.os;
   if (!ST.settings.setupDone) return renderSetup();
   $('#root').innerHTML = `<div class="app">
     <aside class="side" id="side"></aside>
@@ -484,7 +485,7 @@ function vFamily() {
       : `<p style="margin:.6rem 0 .4rem;color:var(--ink2)">Put the inventory in a folder you already share, like a shared OneDrive or Google Drive folder. Everyone's copy of the app reads and writes there. Nothing you've entered is lost; it moves along with you.</p>
         <ol class="steps-ol"><li>Click <b>Share in a folder</b> and pick a shared folder. A <b>Home Inventory</b> folder is made inside it.</li><li>Share that folder with your family in OneDrive or Google Drive.</li><li>They install Inventory and choose <b>Join my family's inventory</b>, then pick the same folder.</li></ol>
         <div class="row wrap" style="margin-top:1rem"><button class="btn primary" data-a="share">${icon('folder')}Share in a folder</button><button class="btn ghost" data-a="join">${icon('users')}Join a family folder</button></div>`}
-      <div class="card" style="margin-top:1.2rem;background:var(--panel);border:0"><h2 class="row" style="margin-bottom:.4rem">${icon('download')}The app for your family</h2><p class="small" style="margin:0 0 .8rem;color:var(--ink2)">Send them <b>Inventory Setup 1.0.0.exe</b> (by email, USB stick or the shared folder). It installs with one double-click, no admin rights needed.</p><button class="btn dark" data-a="installer">${icon('folder')}Show the installer file</button></div>
+      <div class="card" style="margin-top:1.2rem;background:var(--panel);border:0"><h2 class="row" style="margin-bottom:.4rem">${icon('download')}The app for your family</h2><p class="small" style="margin:0 0 .8rem;color:var(--ink2)">Send them <b>Inventory Setup 1.0.0.exe</b> for a Windows PC or <b>Inventory for Mac.zip</b> for a Mac (by email, USB stick or the shared folder). No admin rights needed.</p><button class="btn dark" data-a="installer">${icon('folder')}Show the installer file</button></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:1.2rem">
       <div class="opt"><h2>Recent changes</h2>
@@ -508,7 +509,7 @@ function vSettings() {
     <div class="card"><h2 class="row">${icon('text')}Text size</h2>
       <div class="seg">${[['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']].map(([v, n]) => `<button class="${s.textSize === v ? 'on' : ''}" data-a="size" data-v="${v}">${n}</button>`).join('')}</div></div>
     <div class="card"><h2 class="row">${icon('spark')}AI (optional)</h2>
-      <p class="small" style="margin:-.3rem 0 .9rem;color:var(--ink2)">Lets <b>Identify</b> look at a photo or store page and fill in the type, colour and brand. It uses your own Anthropic API key (Claude Opus 5.5) and is only called when you press Identify. The key is encrypted with Windows' protection and never leaves this PC except to Anthropic.</p>
+      <p class="small" style="margin:-.3rem 0 .9rem;color:var(--ink2)">Lets <b>Identify</b> look at a photo or store page and fill in the type, colour and brand. It uses your own Anthropic API key (Claude Opus 5.5) and is only called when you press Identify. The key is encrypted with ${desk.os === 'darwin' ? 'the Mac keychain' : "Windows' protection"} and never leaves this computer except to Anthropic.</p>
       ${s.hasKey ? `<div class="row"><span class="status">${icon('check')}Key saved</span><span class="spacer"></span><button class="btn danger" data-a="clearkey">Remove key</button></div>`
         : `<form class="row" data-form="key"><input class="field" id="skey" type="password" placeholder="Paste your key (sk-ant-…)" autocomplete="off" style="flex:1"><button class="btn dark">${icon('key')}Save key</button></form>`}</div>
     <div class="card"><h2>Your data</h2>
@@ -614,7 +615,7 @@ const A = {
   join: () => share('join'),
   sharestop: async () => { if (!(await confirmBox('Stop sharing on this PC?', 'This PC goes back to its own copy (with everything in it so far). Your family keeps the shared folder.', 'Stop sharing'))) return; const r = await desk.shareStop(); ST.settings = r.settings; ST.data = r.state; renderView(); toast('Sharing is off on this PC.'); },
   folder: () => desk.openFolder(),
-  installer: async () => { if (!(await desk.showInstaller())) toast('The installer is in "Downloads\\AIReason Installers" on the PC that built the app.', true); },
+  installer: async () => { if (!(await desk.showInstaller())) toast('The installers are in "Downloads\\AIReason Installers" on the PC that built the app.', true); },
   export: async () => { try { const r = await desk.exportFile(); if (r) toast(`Saved ${plural(r.items, 'item')} and ${plural(r.photos, 'photo')} to one file.`); } catch (e) { toast(e.message, true); } },
   import: () => importInto(),
   size: async (el) => { ST.settings = await desk.setSettings({ textSize: el.dataset.v }); document.documentElement.dataset.size = ST.settings.textSize; renderView(); },

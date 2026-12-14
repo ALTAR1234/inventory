@@ -272,3 +272,7 @@ textarea.field{padding:.7rem .9rem;min-height:4.5rem;resize:vertical}
 .toast{position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:.8rem;font-weight:550;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);display:flex;gap:.6rem;align-items:center;max-width:80vw}
 .toast.err{background:var(--red)}
 @media print{.side,.top,.prow,.noprint{display:none!important}.shop{position:static;background:#fff}}
+
+/* Mac: the red/yellow/green buttons sit at the top left of the sidebar, nothing covers the top right. */
+html[data-os=darwin] .side{padding-top:3.2rem}
+html[data-os=darwin] .top{padding-right:1.8rem}
