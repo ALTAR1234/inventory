@@ -22,7 +22,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 const UI = path.join(__dirname, 'ui');
 const BAR = { color: '#00000000', symbolColor: '#0E0E0F', height: 44 };
 const MAC = process.platform === 'darwin';
-const SETUP = MAC ? 'Inventory for Mac.zip' : 'Inventory Setup 1.0.0.exe';
+const SETUP = MAC ? (process.arch === 'arm64' ? 'Inventory for Mac (Apple Silicon).zip' : 'Inventory for Mac (Intel).zip') : 'Inventory Setup 1.0.0.exe';
 const web = (u) => /^https?:\/\//i.test(String(u || ''));
 
 // ---------- this PC's settings ----------
